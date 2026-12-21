@@ -311,13 +311,77 @@ function formatSeoTitle(prefix: string, subject: string, fallbackHook: string): 
   return `${prefix}${body}${BRAND_SUFFIX}`;
 }
 
+/**
+ * Assemble a meta description that stays within 150–160 characters, preserving
+ * the full product title whenever possible and ending with a clear CTA.
+ */
+function buildProductDescription(product: Product, mode: 'item' | 'edit'): string {
+  const cleanTitle = product.title.trim().replace(/\s+/g, ' ');
+  const prefix = mode === 'item' ? 'Thrifting find: ' : 'Edit thrifting: ';
+  const endings =
+    mode === 'item'
+      ? [
+          ' See full photos, condition details, fabric specs, and honest fit notes—claim this one-off piece in your bag today.',
+          ' See full photos, fabric details, condition, and honest fit notes—claim this piece in your bag today.',
+          ' See full photos, condition details, and honest fit notes—add this preloved find to your bag today.',
+          ' See full photos, condition, and fit notes—add this preloved piece to your bag today.',
+          ' See photos, condition, and fit notes—add this preloved piece to your bag today.',
+          ' View photos, condition, and fit notes—claim it in your bag today.',
+          ' View full details and add this find to your bag today.',
+          ' View details and claim it in your bag today.',
+          ' Check details and claim it today.',
+        ]
+      : [
+          ' Refresh photos, fabric notes, condition details, and pricing—save live updates to your shopfront today.',
+          ' Refresh photos, condition details, sizing, and pricing—save live updates to your shopfront today.',
+          ' Refresh photos, condition, and fit notes—save live updates straight to your shopfront today.',
+          ' Refresh photos, condition, and fit notes—save updates to your live shopfront today.',
+          ' Update photos, condition, and pricing—save changes to your shopfront today.',
+          ' Update photos, fit notes, and pricing—save changes straight to your shop.',
+          ' Update details and pricing—save changes to your shop today.',
+          ' Refresh details and save live updates today.',
+        ];
+
+  const makeBase = (title: string) =>
+    `${prefix}${title} ($${product.price}, size ${product.size}) at Preloved Club.`;
+
+  // First try keeping the entire title intact and choosing the best-fitting ending
+  const fullBase = makeBase(cleanTitle);
+  const exactFit = endings
+    .map((end) => `${fullBase}${end}`)
+    .find((candidate) => candidate.length >= 150 && candidate.length <= 160);
+  if (exactFit) return exactFit;
+
+  // If the full title is unusually short, pick the longest ending (closest to 150)
+  const longestWithFullTitle = `${fullBase}${endings[0]}`;
+  if (longestWithFullTitle.length < 150) {
+    return longestWithFullTitle;
+  }
+
+  // Otherwise, trim the title cleanly on a word boundary to fit 150–160 chars
+  const preferredEnd = endings[4];
+  const maxTitleLen = Math.max(8, 160 - makeBase('').length - preferredEnd.length);
+  const sliced = cleanTitle.slice(0, maxTitleLen);
+  const lastSpace = sliced.lastIndexOf(' ');
+  const trimmedTitle = (lastSpace >= 8 ? sliced.slice(0, lastSpace) : sliced)
+    .replace(/[\s,&:-]+$/, '')
+    .trim();
+  const trimmedBase = makeBase(trimmedTitle);
+  return (
+    endings
+      .map((end) => `${trimmedBase}${end}`)
+      .find((candidate) => candidate.length >= 150 && candidate.length <= 160) ||
+    `${trimmedBase}${endings[endings.length - 1]}`
+  );
+}
+
 export function getPageSeo(route: ParsedRoute, products: Product[]): PageSeo {
   if (route.productId) {
     const product = products.find((p) => p.id === route.productId);
     if (product) {
       return {
         title: formatSeoTitle('Thrifting Find: ', product.title, '— Shop Now'),
-        description: `Shop ${product.title} at Preloved Club. Explore curated thrifting, the best thrifting finds, and quality preloved clothes.`,
+        description: buildProductDescription(product, 'item'),
         keywords: DEFAULT_KEYWORDS,
       };
     }
@@ -328,14 +392,14 @@ export function getPageSeo(route: ParsedRoute, products: Product[]): PageSeo {
       return {
         title: 'Thrifting Order: Reserve Your Finds Now | Preloved Club',
         description:
-          'Send your thrifting order request at Preloved Club. Reserve the best thrifting finds and preloved clothes directly with the seller via email.',
+          'Send your thrifting order request straight to the seller via email with handoff details. Preview the plain-text summary and reserve your finds right now.',
         keywords: DEFAULT_KEYWORDS,
       };
     }
     return {
       title: 'Thrifting Bag: Review Your Saved Finds | Preloved Club',
       description:
-        'Review your thrifting bag at Preloved Club before checkout. Double-check your best thrifting finds and preloved clothes before requesting.',
+        'Review your thrifting picks inside the Preloved Club bag, check sizes and prices, and edit items easily. Continue to reserve your preloved clothes today.',
       keywords: DEFAULT_KEYWORDS,
     };
   }
@@ -348,8 +412,9 @@ export function getPageSeo(route: ParsedRoute, products: Product[]): PageSeo {
           title: edited
             ? formatSeoTitle('Thrifting Edit: ', edited.title, '— Update Now')
             : 'Thrifting Edit: Update Your Item Details | Preloved Club',
-          description:
-            'Edit your thrifting listing at Preloved Club. Refresh fit notes and pricing on your best thrifting finds and preloved clothes anytime.',
+          description: edited
+            ? buildProductDescription(edited, 'edit')
+            : 'Edit your thrifting listing at Preloved Club to keep sizing, condition, photos, and pricing accurate. Save changes straight to the live shopfront today.',
           keywords: DEFAULT_KEYWORDS,
         };
       }
@@ -357,21 +422,21 @@ export function getPageSeo(route: ParsedRoute, products: Product[]): PageSeo {
         return {
           title: 'Thrifting Listings: View Your Live Closet | Preloved Club',
           description:
-            'View all active thrifting listings at Preloved Club. Update pricing and details on the best thrifting finds and preloved clothes you sell.',
+            'Browse every active thrifting listing live on Preloved Club. Update pricing, refresh fit notes, or remove sold preloved clothes to keep your shop current.',
           keywords: DEFAULT_KEYWORDS,
         };
       }
       return {
         title: 'Thrifting Studio: List a New Piece Today | Preloved Club',
         description:
-          'Publish a new thrifting listing at Preloved Club. List your best thrifting finds and preloved clothes with live card previews and fit notes.',
+          'List a new thrifting item at Preloved Club with a live card preview. Add photos, condition notes, and pricing, then publish your preloved clothes today.',
         keywords: DEFAULT_KEYWORDS,
       };
     }
     return {
       title: 'Thrifting Seller Hub: Manage Your Listings | Preloved Club',
       description:
-        'Manage your thrifting inventory at Preloved Club. Edit active listings or share the best thrifting finds and preloved clothes with buyers.',
+        'Manage your thrifting inventory at Preloved Club in one clean view. Edit sizes, prices, and photos or list more preloved clothes on the shopfront today.',
       keywords: DEFAULT_KEYWORDS,
     };
   }
@@ -384,22 +449,22 @@ export function getPageSeo(route: ParsedRoute, products: Product[]): PageSeo {
       Outerwear: {
         title: 'Thrifting Outerwear: Cozy Coats & Jackets | Preloved Club',
         description:
-          'Browse outerwear thrifting picks at Preloved Club. Find the best thrifting finds in jackets, coats, and preloved clothes built to last.',
+          'Browse outerwear thrifting picks at Preloved Club, from denim jackets to wool coats. Check sizing, condition, and fit notes on preloved clothes—shop today.',
       },
       Tops: {
         title: 'Thrifting Tops: Soft Knits & Crisp Shirts | Preloved Club',
         description:
-          'Explore tops thrifting edits at Preloved Club. Shop the best thrifting finds in knitwear, shirts, and curated preloved clothes daily.',
+          'Explore tops thrifting edits at Preloved Club with ribbed knits, cashmere, and crisp shirts. Read full notes on preloved clothes and add a favorite today.',
       },
       Bottoms: {
         title: 'Thrifting Bottoms: Denim & Tailored Pants | Preloved Club',
         description:
-          'Shop bottoms thrifting staples at Preloved Club. Discover the best thrifting finds in denim, trousers, and quality preloved clothes.',
+          'Shop bottoms thrifting staples at Preloved Club: selvedge denim, linen pants, and twill trousers. Check sizing on preloved clothes and claim yours today.',
       },
       Accessories: {
         title: 'Thrifting Accessories: Vintage Bags & Finds | Preloved Club',
         description:
-          'Explore accessories thrifting picks at Preloved Club. Pair the best thrifting finds and vintage goods with your favorite preloved clothes.',
+          'Discover accessories thrifting finds at Preloved Club, from leather totes to silk scarves. View photos and fit details—add these unique pieces to your bag.',
       },
     };
     return {
@@ -412,7 +477,7 @@ export function getPageSeo(route: ParsedRoute, products: Product[]): PageSeo {
   return {
     title: 'Thrifting Made Easy: Shop Handpicked Finds | Preloved Club',
     description:
-      'Discover sustainable thrifting at Preloved Club. Shop our best thrifting finds and handpicked preloved clothes ready to send to the seller.',
+      'Shop curated thrifting at Preloved Club with full fabric and fit notes on preloved clothes. Browse our best thrifting finds and claim your favorites today.',
     keywords: DEFAULT_KEYWORDS,
   };
 }
