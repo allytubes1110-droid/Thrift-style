@@ -646,6 +646,57 @@ export function BagView({
           />
         </section>
       )}
+
+      {/* AEO Question & Answer Section */}
+      <section
+        aria-label="Bag questions and answers"
+        className="mt-2 grid grid-cols-1 gap-4 border-t border-light-outline-variant/70 pt-6 md:grid-cols-2"
+      >
+        {step === 1 ? (
+          <>
+            <article className="flex flex-col gap-1.5 rounded-xl border border-light-outline-variant bg-light-surface-container-low p-4">
+              <h2 className="font-headline text-[17px] font-semibold leading-[23px] text-light-on-surface text-balance">
+                How do I hold the items in my thrifting bag?
+              </h2>
+              <p className="font-body text-[13px] leading-[20px] text-light-on-surface-variant text-pretty">
+                Once you check your sizes and prices here, continue to step two and email your
+                plain-text order request directly to the seller to reserve these best thrifting
+                finds.
+              </p>
+            </article>
+            <article className="flex flex-col gap-1.5 rounded-xl border border-light-outline-variant bg-light-surface-container-low p-4">
+              <h2 className="font-headline text-[17px] font-semibold leading-[23px] text-light-on-surface text-balance">
+                When do I pay for these preloved clothes?
+              </h2>
+              <p className="font-body text-[13px] leading-[20px] text-light-on-surface-variant text-pretty">
+                Nothing is charged on this page. After reviewing your thrifting request, the seller
+                replies with confirmation and handoff details for pickup or tracked shipping.
+              </p>
+            </article>
+          </>
+        ) : (
+          <>
+            <article className="flex flex-col gap-1.5 rounded-xl border border-light-outline-variant bg-light-surface-container-low p-4">
+              <h2 className="font-headline text-[17px] font-semibold leading-[23px] text-light-on-surface text-balance">
+                How is my thrifting order request sent?
+              </h2>
+              <p className="font-body text-[13px] leading-[20px] text-light-on-surface-variant text-pretty">
+                Your selected best thrifting finds and preloved clothes are formatted as clean
+                plain text and sent directly to the seller via Gmail or your preferred email app.
+              </p>
+            </article>
+            <article className="flex flex-col gap-1.5 rounded-xl border border-light-outline-variant bg-light-surface-container-low p-4">
+              <h2 className="font-headline text-[17px] font-semibold leading-[23px] text-light-on-surface text-balance">
+                What happens after I email the seller?
+              </h2>
+              <p className="font-body text-[13px] leading-[20px] text-light-on-surface-variant text-pretty">
+                You receive a confirmation reference right away, and the seller replies to your
+                email address to finalize timing for local pickup or tracked shipping.
+              </p>
+            </article>
+          </>
+        )}
+      </section>
     </div>
   );
 }

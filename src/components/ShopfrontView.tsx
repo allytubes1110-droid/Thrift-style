@@ -22,6 +22,69 @@ const FILTER_OPTIONS: { label: string; value: FilterCategory }[] = [
   { label: 'Accessories', value: 'Accessories' },
 ];
 
+const CATEGORY_FAQS: Record<FilterCategory, { question: string; answer: string }[]> = {
+  All: [
+    {
+      question: 'How does thrifting at Preloved Club work?',
+      answer:
+        'Browse our curated thrifting rack, open any piece to inspect sizing, condition, and fabric notes, and add your favorites to your bag. When you are ready, send your plain-text order request directly to the seller to reserve your best thrifting finds and preloved clothes.',
+    },
+    {
+      question: 'Where do the best thrifting finds come from?',
+      answer:
+        'Every item in our preloved clothes edit is handpicked one piece at a time for fabric quality, timeless fit, and lasting wear. Each listing includes honest condition grades and clear photos so you know what to expect before requesting a hold.',
+    },
+  ],
+  Outerwear: [
+    {
+      question: 'How should I choose thrifting outerwear that fits well?',
+      answer:
+        'Open any jacket or coat to check its size, fabric weight, and condition notes before adding it to your bag. Relaxed denim, wool, and corduroy layers give these preloved clothes room to fit comfortably over knits.',
+    },
+    {
+      question: 'What makes these the best thrifting finds in outerwear?',
+      answer:
+        'Each coat and chore jacket is checked for sturdy buttons, clean linings, and authentic wear so your thrifting pickup holds up season after season.',
+    },
+  ],
+  Tops: [
+    {
+      question: 'What makes our thrifting tops worth adding to your closet?',
+      answer:
+        'From ribbed cotton-wool cardigans to breathable poplin shirts and soft cashmere, every piece is cleaned and inspected before listing. You get natural-fiber preloved clothes with full fit details upfront.',
+    },
+    {
+      question: 'How do I claim the best thrifting finds in tops?',
+      answer:
+        'Because every thrifting item is one of a kind, add the top you want to your bag and submit the plain-text order request to ask the seller for a hold.',
+    },
+  ],
+  Bottoms: [
+    {
+      question: 'How do I check sizing on thrifting bottoms before requesting?',
+      answer:
+        'Each trouser and denim listing displays its exact waist, length, or letter size alongside fabric and rise notes. Inspect the full photo and description to make sure these preloved clothes match your preferred fit.',
+    },
+    {
+      question: 'Why are these the best thrifting finds in bottoms?',
+      answer:
+        'Our bottoms edit focuses on selvedge denim, sturdy cotton twill, and heavyweight linen chosen for shape and durability—making everyday thrifting feel effortless.',
+    },
+  ],
+  Accessories: [
+    {
+      question: 'How do thrifting accessories pair with preloved clothes?',
+      answer:
+        'Full-grain leather totes, rolled-edge silk scarves, and handmade stoneware add texture and personality to simple outfits. Each piece is photographed clearly so you can check patina, size, and glaze details.',
+    },
+    {
+      question: 'Can I bundle the best thrifting finds in one order request?',
+      answer:
+        'Yes—add any accessories alongside your favorite thrifting apparel and send everything in a single email request so the seller can confirm pickup or tracked shipping together.',
+    },
+  ],
+};
+
 export function ShopfrontView({
   products,
   bag,
@@ -212,6 +275,26 @@ export function ShopfrontView({
           })}
         </section>
       )}
+
+      {/* AEO Question & Answer Section */}
+      <section
+        aria-label="Frequently asked questions"
+        className="mt-4 grid grid-cols-1 gap-4 border-t border-light-outline-variant/70 pt-6 md:grid-cols-2 md:gap-5"
+      >
+        {CATEGORY_FAQS[activeCategory].map((faq) => (
+          <article
+            key={faq.question}
+            className="flex flex-col gap-1.5 rounded-xl border border-light-outline-variant bg-light-surface-container-low p-4 sm:p-5"
+          >
+            <h2 className="font-headline text-[18px] font-semibold leading-[24px] tracking-[-0.1px] text-light-on-surface text-balance">
+              {faq.question}
+            </h2>
+            <p className="font-body text-[14px] leading-[22px] text-light-on-surface-variant text-pretty">
+              {faq.answer}
+            </p>
+          </article>
+        ))}
+      </section>
 
       {/* Sticky Bottom Bag Bar */}
       {bagItems.length > 0 && (

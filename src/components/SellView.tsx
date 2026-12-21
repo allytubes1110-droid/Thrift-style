@@ -547,6 +547,31 @@ export function SellView({
           setPendingRemove(null);
         }}
       />
+
+      {/* AEO Question & Answer Section */}
+      <section
+        aria-label="Seller questions and answers"
+        className="mt-2 grid grid-cols-1 gap-4 border-t border-light-outline-variant/70 pt-6 md:grid-cols-2"
+      >
+        <article className="flex flex-col gap-1.5 rounded-xl border border-light-outline-variant bg-light-surface-container-low p-4 sm:p-5">
+          <h2 className="font-headline text-[17px] font-semibold leading-[23px] text-light-on-surface text-balance">
+            How do I list preloved clothes for thrifting?
+          </h2>
+          <p className="font-body text-[13px] leading-[20px] text-light-on-surface-variant text-pretty">
+            Add your item title, price, size, condition, photo, and fit notes, then publish it
+            straight to the shopfront so shoppers can discover your best thrifting finds right away.
+          </p>
+        </article>
+        <article className="flex flex-col gap-1.5 rounded-xl border border-light-outline-variant bg-light-surface-container-low p-4 sm:p-5">
+          <h2 className="font-headline text-[17px] font-semibold leading-[23px] text-light-on-surface text-balance">
+            Can I edit my thrifting listings after publishing?
+          </h2>
+          <p className="font-body text-[13px] leading-[20px] text-light-on-surface-variant text-pretty">
+            Yes—open any live listing to update its price, sizing, alt text, or description anytime,
+            and every change syncs immediately across the shopfront and bag.
+          </p>
+        </article>
+      </section>
     </div>
   );
 }

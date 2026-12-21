@@ -113,13 +113,26 @@ export function ProductDetailModal({
               </div>
             </dl>
 
-            {/* Full description */}
+            {/* AEO Q&A Paragraph 1 */}
             <div className="flex flex-col gap-1">
-              <h3 className="font-body text-[12px] font-semibold text-light-on-surface">
-                Description
-              </h3>
+              <h2 className="font-headline text-[16px] font-semibold leading-[22px] text-light-on-surface text-balance">
+                Why is this piece one of our best thrifting finds?
+              </h2>
               <p className="font-body text-[14px] leading-[22px] text-light-on-surface-variant text-pretty">
-                {product.description}
+                {product.description} Graded {product.condition.toLowerCase()} in size{' '}
+                {product.size}, it is part of our curated thrifting edit of preloved clothes.
+              </p>
+            </div>
+
+            {/* AEO Q&A Paragraph 2 */}
+            <div className="flex flex-col gap-1">
+              <h2 className="font-headline text-[16px] font-semibold leading-[22px] text-light-on-surface text-balance">
+                How do I reserve this preloved item?
+              </h2>
+              <p className="font-body text-[14px] leading-[22px] text-light-on-surface-variant text-pretty">
+                Add this thrifting pick to your bag below, review your selections, and email the
+                plain-text order request directly to the seller to arrange pickup or tracked
+                shipping.
               </p>
             </div>
 
@@ -132,11 +145,6 @@ export function ProductDetailModal({
                 {altText}
               </p>
             </div>
-
-            <p className="font-body text-[12px] leading-[18px] text-light-on-surface-variant">
-              Part of our curated thrifting edit featuring the best thrifting finds and preloved
-              clothes.
-            </p>
           </div>
 
           {/* Bag Actions */}
