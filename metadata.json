@@ -1,0 +1,6 @@
+{
+  "name": "Secondhand Club",
+  "description": "Curated secondhand clothing and goods shopfront with an editorial feed, two-step bag and email order request flow, and seller listing studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
