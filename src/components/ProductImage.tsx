@@ -5,9 +5,10 @@ interface ProductImageProps {
   src: string;
   alt: string;
   className?: string;
+  eager?: boolean;
 }
 
-export function ProductImage({ src, alt, className = '' }: ProductImageProps) {
+export function ProductImage({ src, alt, className = '', eager = false }: ProductImageProps) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const hasError = !src || failedSrc === src;
 
@@ -30,6 +31,8 @@ export function ProductImage({ src, alt, className = '' }: ProductImageProps) {
     <img
       src={src}
       alt={alt}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setFailedSrc(src)}
       className={className}

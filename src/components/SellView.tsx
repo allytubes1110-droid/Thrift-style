@@ -169,7 +169,7 @@ export function SellView({
           >
             <ProductImage
               src={item.image}
-              alt={item.title}
+              alt={item.altText?.trim() || item.title}
               className="h-16 w-16 shrink-0 rounded-lg bg-light-surface-container-low object-cover sm:h-20 sm:w-20"
             />
             <div className="min-w-0 flex-1">
@@ -382,7 +382,11 @@ export function SellView({
                 <article className="flex items-start gap-3 rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-3">
                   <ProductImage
                     src={studioDraft.image}
-                    alt={studioDraft.title.trim() || 'Listing preview'}
+                    alt={
+                      studioDraft.altText.trim() ||
+                      studioDraft.title.trim() ||
+                      'Preloved item listing preview'
+                    }
                     className="h-20 w-20 shrink-0 rounded-lg bg-light-surface-container-low object-cover"
                   />
                   <div className="min-w-0 flex-1">

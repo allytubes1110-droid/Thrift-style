@@ -12,53 +12,68 @@ export const CONDITIONS: Condition[] = ['Like new', 'Gently worn', 'Vintage fade
 export const PHOTO_OPTIONS: PhotoOption[] = [
   {
     label: 'Denim Jacket Photo',
-    value: '/src/assets/images/thrift_denim_jacket_1797830330179.jpg',
+    value: '/src/assets/images/trucker-denim-jacket.jpg',
   },
   {
     label: 'Ribbed Knit Cardigan Photo',
-    value: '/src/assets/images/thrift_knit_cardigan_1797830330139.jpg',
+    value: '/src/assets/images/oatmeal-ribbed-cardigan.jpg',
   },
   {
     label: 'Leather Tote Photo',
-    value: '/src/assets/images/thrift_leather_tote_1797830328821.jpg',
+    value: '/src/assets/images/cognac-leather-tote.jpg',
   },
   {
     label: 'Silk Scarf Photo',
-    value: '/src/assets/images/thrift_silk_scarf_1797830331274.jpg',
+    value: '/src/assets/images/mulberry-silk-scarf.jpg',
   },
   {
     label: 'Olive Utility Trousers Photo',
-    value: '/src/assets/images/thrift_cargo_pants_1797830330606.jpg',
+    value: '/src/assets/images/olive-utility-trousers.jpg',
   },
   {
     label: 'Stoneware Mug Photo',
-    value: '/src/assets/images/thrift_ceramic_mug_1797830331564.jpg',
+    value: '/src/assets/images/speckled-stoneware-mug.jpg',
   },
   {
     label: 'Camel Wool Trench Photo',
-    value: '/src/assets/images/thrift_wool_trench_1797832899106.jpg',
+    value: '/src/assets/images/camel-wool-trench.jpg',
   },
   {
     label: 'Rust Corduroy Jacket Photo',
-    value: '/src/assets/images/thrift_corduroy_jacket_1797832897681.jpg',
+    value: '/src/assets/images/rust-corduroy-jacket.jpg',
   },
   {
     label: 'Striped Poplin Shirt Photo',
-    value: '/src/assets/images/thrift_striped_shirt_1797832900609.jpg',
+    value: '/src/assets/images/striped-poplin-shirt.jpg',
   },
   {
     label: 'Plum Cashmere Crewneck Photo',
-    value: '/src/assets/images/thrift_plum_sweater_1797832900597.jpg',
+    value: '/src/assets/images/plum-cashmere-crewneck.jpg',
   },
   {
     label: 'Straight Selvedge Denim Photo',
-    value: '/src/assets/images/thrift_straight_jeans_1797832901165.jpg',
+    value: '/src/assets/images/straight-selvedge-jeans.jpg',
   },
   {
     label: 'Espresso Linen Pants Photo',
-    value: '/src/assets/images/thrift_linen_pants_1797832898642.jpg',
+    value: '/src/assets/images/espresso-linen-pants.jpg',
   },
 ];
+
+const LEGACY_IMAGE_MAP: Record<string, string> = {
+  '/src/assets/images/thrift_denim_jacket_1797830330179.jpg': '/src/assets/images/trucker-denim-jacket.jpg',
+  '/src/assets/images/thrift_knit_cardigan_1797830330139.jpg': '/src/assets/images/oatmeal-ribbed-cardigan.jpg',
+  '/src/assets/images/thrift_leather_tote_1797830328821.jpg': '/src/assets/images/cognac-leather-tote.jpg',
+  '/src/assets/images/thrift_silk_scarf_1797830331274.jpg': '/src/assets/images/mulberry-silk-scarf.jpg',
+  '/src/assets/images/thrift_cargo_pants_1797830330606.jpg': '/src/assets/images/olive-utility-trousers.jpg',
+  '/src/assets/images/thrift_ceramic_mug_1797830331564.jpg': '/src/assets/images/speckled-stoneware-mug.jpg',
+  '/src/assets/images/thrift_wool_trench_1797832899106.jpg': '/src/assets/images/camel-wool-trench.jpg',
+  '/src/assets/images/thrift_corduroy_jacket_1797832897681.jpg': '/src/assets/images/rust-corduroy-jacket.jpg',
+  '/src/assets/images/thrift_striped_shirt_1797832900609.jpg': '/src/assets/images/striped-poplin-shirt.jpg',
+  '/src/assets/images/thrift_plum_sweater_1797832900597.jpg': '/src/assets/images/plum-cashmere-crewneck.jpg',
+  '/src/assets/images/thrift_straight_jeans_1797832901165.jpg': '/src/assets/images/straight-selvedge-jeans.jpg',
+  '/src/assets/images/thrift_linen_pants_1797832898642.jpg': '/src/assets/images/espresso-linen-pants.jpg',
+};
 
 export const DEFAULT_PRODUCTS: Product[] = [
   {
@@ -69,7 +84,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
     size: 'M',
     condition: 'Vintage fade',
     category: 'Outerwear',
-    image: '/src/assets/images/thrift_denim_jacket_1797830330179.jpg',
+    image: '/src/assets/images/trucker-denim-jacket.jpg',
     altText:
       'Flat-lay photo of a soft-washed indigo cotton trucker denim jacket with aged brass buttons on pale blush linen.',
     description:
@@ -83,7 +98,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
     size: 'S/M',
     condition: 'Gently worn',
     category: 'Tops',
-    image: '/src/assets/images/thrift_knit_cardigan_1797830330139.jpg',
+    image: '/src/assets/images/oatmeal-ribbed-cardigan.jpg',
     altText:
       'Folded oatmeal beige chunky ribbed knit cardigan showing tortoiseshell buttons on soft rose-tinted linen.',
     description:
@@ -97,7 +112,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
     size: 'One Size',
     condition: 'Gently worn',
     category: 'Accessories',
-    image: '/src/assets/images/thrift_leather_tote_1797830328821.jpg',
+    image: '/src/assets/images/cognac-leather-tote.jpg',
     altText:
       'Upright cognac brown full-grain leather shoulder tote bag with warm patina and brass hardware on pale travertine stone.',
     description:
@@ -111,7 +126,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
     size: '24" sq',
     condition: 'Like new',
     category: 'Accessories',
-    image: '/src/assets/images/thrift_silk_scarf_1797830331274.jpg',
+    image: '/src/assets/images/mulberry-silk-scarf.jpg',
     altText:
       'Draped mulberry silk square scarf in berry plum, dusty rose, and teal botanical print with hand-rolled edges on a cream ceramic tray.',
     description: 'Hand-rolled edges in berry and teal botanical print. Crisp sheen, no pulls.',
@@ -124,7 +139,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
     size: '30x30',
     condition: 'Gently worn',
     category: 'Bottoms',
-    image: '/src/assets/images/thrift_cargo_pants_1797830330606.jpg',
+    image: '/src/assets/images/olive-utility-trousers.jpg',
     altText:
       'Flat-lay photo of vintage olive green straight-leg cotton twill utility trousers with deep patch pockets on warm off-white plaster.',
     description:
@@ -138,7 +153,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
     size: '12 oz',
     condition: 'Like new',
     category: 'Accessories',
-    image: '/src/assets/images/thrift_ceramic_mug_1797830331564.jpg',
+    image: '/src/assets/images/speckled-stoneware-mug.jpg',
     altText:
       'Wheel-thrown speckled stoneware ceramic coffee mug with cream glaze and exposed terracotta foot resting on pale linen.',
     description: 'Wheel-thrown ceramic mug with warm cream glaze and unglazed clay foot.',
@@ -151,7 +166,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
     size: 'M/L',
     condition: 'Gently worn',
     category: 'Outerwear',
-    image: '/src/assets/images/thrift_wool_trench_1797832899106.jpg',
+    image: '/src/assets/images/camel-wool-trench.jpg',
     altText:
       'Flat-lay photo of a tailored camel tan wool blend midi trench coat with tortoiseshell buttons and tie waist belt on pale blush linen.',
     description:
@@ -165,7 +180,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
     size: 'L',
     condition: 'Vintage fade',
     category: 'Outerwear',
-    image: '/src/assets/images/thrift_corduroy_jacket_1797832897681.jpg',
+    image: '/src/assets/images/rust-corduroy-jacket.jpg',
     altText:
       'Flat-lay photo of a warm rust wide-wale corduroy chore jacket with deep patch pockets and dark wood buttons on rose-cream linen.',
     description:
@@ -179,7 +194,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
     size: 'M',
     condition: 'Like new',
     category: 'Tops',
-    image: '/src/assets/images/thrift_striped_shirt_1797832900609.jpg',
+    image: '/src/assets/images/striped-poplin-shirt.jpg',
     altText:
       'Folded oversized cotton poplin button-down shirt with dusty blue and cream vertical stripes and mother-of-pearl buttons on pale linen.',
     description:
@@ -193,7 +208,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
     size: 'S',
     condition: 'Gently worn',
     category: 'Tops',
-    image: '/src/assets/images/thrift_plum_sweater_1797832900597.jpg',
+    image: '/src/assets/images/plum-cashmere-crewneck.jpg',
     altText:
       'Neatly folded deep plum berry cashmere crewneck sweater with ribbed cuffs and collar on warm ivory-blush linen.',
     description:
@@ -207,7 +222,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
     size: '28x30',
     condition: 'Vintage fade',
     category: 'Bottoms',
-    image: '/src/assets/images/thrift_straight_jeans_1797832901165.jpg',
+    image: '/src/assets/images/straight-selvedge-jeans.jpg',
     altText:
       'Flat-lay photo of vintage high-rise straight-leg medium-wash blue selvedge denim jeans with cuffed hems and copper rivets on off-white plaster.',
     description:
@@ -221,7 +236,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
     size: 'M',
     condition: 'Like new',
     category: 'Bottoms',
-    image: '/src/assets/images/thrift_linen_pants_1797832898642.jpg',
+    image: '/src/assets/images/espresso-linen-pants.jpg',
     altText:
       'Flat-lay photo of espresso dark brown pleated wide-leg linen trousers with horn button closure on pale rose-tinted linen.',
     description:
@@ -260,18 +275,19 @@ export function normalizeProductImages(products: Product[]): Product[] {
       product.slug && /^[a-z]+(-[a-z]+)*$/.test(product.slug)
         ? product.slug
         : matchedDefault?.slug || slugifyTitle(product.title);
+    const mappedImage = LEGACY_IMAGE_MAP[product.image];
+    if (mappedImage) {
+      return { ...product, image: mappedImage, altText, slug };
+    }
     const isLegacyRelative = product.image.startsWith('../../images/');
     const isRemoteAida = product.image.includes('lh3.googleusercontent.com/aida/');
     if (isLegacyRelative || isRemoteAida) {
       if (matchedDefault) {
         return { ...product, image: matchedDefault.image, altText, slug };
       }
-      const matchByName = PHOTO_OPTIONS.find((opt) =>
-        product.image.includes(opt.value.split('/').pop()?.replace(/_\d+\.jpg$/, '') || '___')
-      );
       return {
         ...product,
-        image: matchByName ? matchByName.value : PHOTO_OPTIONS[0].value,
+        image: PHOTO_OPTIONS[0].value,
         altText,
         slug,
       };

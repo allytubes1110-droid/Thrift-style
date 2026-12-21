@@ -65,6 +65,7 @@ export function ProductDetailModal({
           <ProductImage
             src={product.image}
             alt={altText}
+            eager
             className="h-72 w-full object-cover sm:h-96 md:h-full md:max-h-[82vh] md:min-h-[440px]"
           />
           <span className="absolute top-3 left-3 rounded-full border border-light-outline-variant bg-light-surface-container-lowest/95 px-3 py-1 font-mono text-[12px] font-medium leading-[16px] tracking-[0.3px] text-light-secondary">
