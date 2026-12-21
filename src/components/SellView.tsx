@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { CheckCircle2, Package, Pencil, Plus, PlusCircle, X } from 'lucide-react';
 import { Product, SellerStudioMode } from '../types';
 import { PHOTO_OPTIONS } from '../data/products';
-import { SellTab, ensureUniqueSlug } from '../lib/routes';
+import { SellTab, buildProductPath, buildSellPath, ensureUniqueSlug } from '../lib/routes';
 import { ListingDraft, ListingForm } from './ListingForm';
 import { ProductImage } from './ProductImage';
 import { RemoveConfirmDialog } from './RemoveConfirmDialog';
@@ -175,7 +175,12 @@ export function SellView({
             <div className="min-w-0 flex-1">
               <div className="flex items-baseline justify-between gap-2">
                 <h3 className="font-headline text-[16px] font-semibold leading-[22px] text-light-on-surface text-balance">
-                  {item.title}
+                  <a
+                    href={buildProductPath(item)}
+                    className="transition-colors duration-120 hover:text-light-primary hover:underline"
+                  >
+                    {item.title}
+                  </a>
                 </h3>
                 <span className="shrink-0 font-mono text-[14px] font-semibold tabular-nums text-light-primary-container">
                   ${item.price}
@@ -188,14 +193,31 @@ export function SellView({
                 {item.description}
               </p>
               <div className="mt-2.5 flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => onEdit(item)}
-                  className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-light-outline-variant bg-light-surface-container-low px-3 py-1 font-body text-[12px] font-semibold text-light-on-surface transition-colors duration-120 hover:bg-light-surface-container whitespace-nowrap"
-                >
-                  <Pencil className="h-3 w-3" strokeWidth={2} aria-hidden="true" />
-                  <span>Edit</span>
-                </button>
+                {studioMode === 'tabbed' ? (
+                  <a
+                    href={buildSellPath('tabbed', 'add', item)}
+                    onClick={(e) => {
+                      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+                        return;
+                      }
+                      e.preventDefault();
+                      onEdit(item);
+                    }}
+                    className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-light-outline-variant bg-light-surface-container-low px-3 py-1 font-body text-[12px] font-semibold text-light-on-surface transition-colors duration-120 hover:bg-light-surface-container whitespace-nowrap"
+                  >
+                    <Pencil className="h-3 w-3" strokeWidth={2} aria-hidden="true" />
+                    <span>Edit listing</span>
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => onEdit(item)}
+                    className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-light-outline-variant bg-light-surface-container-low px-3 py-1 font-body text-[12px] font-semibold text-light-on-surface transition-colors duration-120 hover:bg-light-surface-container whitespace-nowrap"
+                  >
+                    <Pencil className="h-3 w-3" strokeWidth={2} aria-hidden="true" />
+                    <span>Edit</span>
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={() => setPendingRemove(item)}

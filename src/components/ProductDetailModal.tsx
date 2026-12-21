@@ -159,16 +159,20 @@ export function ProductDetailModal({
             </button>
 
             {inBag && (
-              <button
-                type="button"
-                onClick={() => {
+              <a
+                href="/bag"
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+                    return;
+                  }
+                  e.preventDefault();
                   onClose();
                   onGoToBag();
                 }}
                 className="inline-flex w-full cursor-pointer items-center justify-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-5 py-2.5 font-body text-[14px] font-semibold text-light-primary-container transition-colors duration-120 hover:bg-light-surface-container-low whitespace-nowrap"
               >
-                Review bag &amp; send
-              </button>
+                Review bag &amp; send order
+              </a>
             )}
           </div>
         </div>

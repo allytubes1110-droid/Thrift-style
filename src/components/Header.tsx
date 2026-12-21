@@ -64,8 +64,7 @@ export function Header({ activeView, bagCount, onNavigate }: HeaderProps) {
             href="/bag"
             onClick={handleLinkClick('bag')}
             aria-current={activeView === 'bag' ? 'page' : undefined}
-            aria-label={`Open bag with ${bagCount} ${bagCount === 1 ? 'item' : 'items'}`}
-            className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 font-body text-[12px] font-semibold transition-colors duration-120 whitespace-nowrap sm:px-4 sm:text-[13px] ${
+            className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 font-body text-[12px] font-semibold transition-colors duration-120 whitespace-nowrap sm:px-4 sm:text-[13px] ${
               activeView === 'bag'
                 ? 'bg-light-primary text-light-on-primary'
                 : 'border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container'
@@ -78,7 +77,8 @@ export function Header({ activeView, bagCount, onNavigate }: HeaderProps) {
               strokeWidth={2.2}
               aria-hidden="true"
             />
-            <span className="tabular-nums">{bagCount}</span>
+            <span>Bag</span>
+            <span className="tabular-nums">({bagCount})</span>
           </a>
         </nav>
       </div>

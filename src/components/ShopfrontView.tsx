@@ -1,7 +1,7 @@
 import React from 'react';
 import { Check, ShoppingBag } from 'lucide-react';
 import { FilterCategory, Product } from '../types';
-import { buildShopPath } from '../lib/routes';
+import { buildProductPath, buildShopPath } from '../lib/routes';
 import { ProductImage } from './ProductImage';
 
 interface ShopfrontViewProps {
@@ -150,7 +150,21 @@ export function ShopfrontView({
                   <div className="flex flex-col gap-2.5">
                     <div className="flex items-baseline justify-between gap-3">
                       <h2 className="font-headline text-[19px] font-semibold leading-[25px] text-light-on-surface transition-colors duration-120 group-hover:text-light-primary text-balance">
-                        {item.title}
+                        <a
+                          href={buildProductPath(item)}
+                          onClick={(e) => {
+                            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+                              e.stopPropagation();
+                              return;
+                            }
+                            e.preventDefault();
+                            e.stopPropagation();
+                            onSelectProduct(item.id);
+                          }}
+                          className="hover:underline"
+                        >
+                          {item.title}
+                        </a>
                       </h2>
                       <span className="shrink-0 font-mono text-[18px] font-semibold leading-[24px] tabular-nums text-light-primary-container">
                         ${item.price}
@@ -210,13 +224,19 @@ export function ShopfrontView({
                   {bagItems.length} {bagItems.length === 1 ? 'item' : 'items'} · ${bagTotal}
                 </span>
               </div>
-              <button
-                type="button"
-                onClick={onOpenBag}
+              <a
+                href="/bag"
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+                    return;
+                  }
+                  e.preventDefault();
+                  onOpenBag();
+                }}
                 className="shrink-0 cursor-pointer rounded-full bg-light-surface-container-lowest px-3.5 py-1.5 font-body text-[12px] font-semibold text-light-primary-container transition-colors duration-120 hover:bg-light-surface-container-low whitespace-nowrap sm:px-4 sm:text-[13px]"
               >
-                Review &amp; send
-              </button>
+                Review bag &amp; send
+              </a>
             </div>
           </div>
         </div>

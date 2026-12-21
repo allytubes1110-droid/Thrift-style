@@ -18,6 +18,7 @@ import {
   logout,
   sendOrderEmailViaGmail,
 } from '../lib/gmail';
+import { buildProductPath } from '../lib/routes';
 import { ProductImage } from './ProductImage';
 import { GoogleSignInButton } from './GoogleSignInButton';
 import { SendEmailConfirmDialog } from './SendEmailConfirmDialog';
@@ -327,13 +328,19 @@ export function BagView({
               <p className="font-body text-[14px] text-light-on-surface-variant">
                 Your bag is empty right now.
               </p>
-              <button
-                type="button"
-                onClick={onBrowseShop}
+              <a
+                href="/shop"
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+                    return;
+                  }
+                  e.preventDefault();
+                  onBrowseShop();
+                }}
                 className="cursor-pointer rounded-full bg-light-primary px-5 py-2 font-body text-[14px] font-semibold text-light-on-primary transition-colors duration-120 hover:bg-light-primary-container whitespace-nowrap"
               >
-                Browse rack finds
-              </button>
+                Browse thrifting finds
+              </a>
             </div>
           ) : (
             <>
@@ -351,10 +358,15 @@ export function BagView({
                       isEditingBag ? 'border-light-primary' : 'border-light-outline-variant hover:border-light-primary/70'
                     }`}
                   >
-                    <button
-                      type="button"
-                      onClick={() => onSelectProduct(item.id)}
-                      aria-label={`View enlarged details for ${item.title}`}
+                    <a
+                      href={buildProductPath(item)}
+                      onClick={(e) => {
+                        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+                          return;
+                        }
+                        e.preventDefault();
+                        onSelectProduct(item.id);
+                      }}
                       className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 text-left"
                     >
                       <ProductImage
@@ -363,7 +375,7 @@ export function BagView({
                         className="h-16 w-16 shrink-0 rounded-lg bg-light-surface-container-low object-cover sm:h-20 sm:w-20"
                       />
                       <div className="min-w-0 flex-1">
-                        <h3 className="font-headline text-[16px] font-semibold leading-[22px] text-light-on-surface text-balance">
+                        <h3 className="font-headline text-[16px] font-semibold leading-[22px] text-light-on-surface text-balance hover:text-light-primary hover:underline">
                           {item.title}
                         </h3>
                         <div className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
@@ -375,7 +387,7 @@ export function BagView({
                           </span>
                         </div>
                       </div>
-                    </button>
+                    </a>
                     <button
                       type="button"
                       onClick={() => onRemoveItem(item.id)}
@@ -594,7 +606,7 @@ export function BagView({
                 className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-5 py-2.5 font-body text-[14px] font-semibold text-light-on-surface transition-colors duration-120 hover:bg-light-surface-container-low whitespace-nowrap"
               >
                 <Mail className="h-4 w-4 text-light-secondary" strokeWidth={2} aria-hidden="true" />
-                <span>Open email app</span>
+                <span>Email order to seller</span>
               </a>
             </div>
           </form>
