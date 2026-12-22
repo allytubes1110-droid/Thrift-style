@@ -47,11 +47,8 @@ function loadInitialProducts(): Product[] {
       const defaultPriceById = new Map(DEFAULT_PRODUCTS.map((p) => [p.id, p.price]));
       list = list.map((p) => {
         const defaultPrice = defaultPriceById.get(p.id);
-        if (defaultPrice !== undefined && p.price < 200) {
+        if (defaultPrice !== undefined) {
           return { ...p, price: defaultPrice };
-        }
-        if (defaultPrice === undefined && p.price < 200) {
-          return { ...p, price: Math.round(p.price * 84) };
         }
         return p;
       });

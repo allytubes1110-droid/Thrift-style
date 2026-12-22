@@ -585,7 +585,7 @@ export function PriceOfferPanel({
                 <button
                   type="button"
                   onClick={() => {
-                    const bump = Math.min(product.price - 1, offer.offeredPrice + 100);
+                    const bump = Math.min(product.price - 1, offer.offeredPrice + 50);
                     setOfferAmount(String(Math.max(1, bump)));
                     setNote(
                       offer.note
