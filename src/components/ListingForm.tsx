@@ -71,7 +71,7 @@ export function ListingForm({
       <div className="grid grid-cols-2 gap-3">
         <label className="flex flex-col gap-1">
           <span className="font-body text-[12px] font-semibold leading-[16px] tracking-[0.2px] text-light-on-surface">
-            Price ($)
+            Price (₹)
           </span>
           <input
             type="number"
@@ -80,7 +80,7 @@ export function ListingForm({
             required
             value={draft.price}
             onChange={(e) => onChange({ ...draft, price: e.target.value })}
-            placeholder="32"
+            placeholder="2699"
             className="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-mono text-[14px] font-semibold tabular-nums text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary"
           />
         </label>

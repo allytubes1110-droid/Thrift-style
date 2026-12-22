@@ -3,6 +3,7 @@ import { Check, ShoppingBag, X } from 'lucide-react';
 import { Product } from '../types';
 import { ProductImage } from './ProductImage';
 import { PriceOfferPanel } from './PriceOfferPanel';
+import { formatInr } from '../lib/currency';
 
 interface ProductDetailModalProps {
   product: Product | null;
@@ -113,7 +114,7 @@ export function ProductDetailModal({
                       : 'text-light-primary-container'
                   }`}
                 >
-                  ${product.price}
+                  {formatInr(product.price)}
                 </span>
               </div>
             </div>

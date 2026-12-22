@@ -3,6 +3,7 @@ import { CheckCircle2, Package, Pencil, Plus, PlusCircle, X } from 'lucide-react
 import { Product, SellerStudioMode } from '../types';
 import { PHOTO_OPTIONS } from '../data/products';
 import { SellTab, buildProductPath, buildSellPath, ensureUniqueSlug } from '../lib/routes';
+import { formatInr } from '../lib/currency';
 import { ListingDraft, ListingForm } from './ListingForm';
 import { ProductImage } from './ProductImage';
 import { RemoveConfirmDialog } from './RemoveConfirmDialog';
@@ -112,7 +113,7 @@ export function SellView({
       id,
       slug,
       title,
-      price: Math.max(1, Number(draft.price) || 20),
+      price: Math.max(1, Number(draft.price) || 1999),
       size: draft.size.trim(),
       category: draft.category,
       condition: draft.condition,
@@ -188,7 +189,7 @@ export function SellView({
                   </a>
                 </h3>
                 <span className="shrink-0 font-mono text-[14px] font-semibold tabular-nums text-light-primary-container">
-                  ${item.price}
+                  {formatInr(item.price)}
                 </span>
               </div>
               <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -445,7 +446,7 @@ export function SellView({
                         {studioDraft.title.trim() || 'Vintage Corduroy Overshirt'}
                       </h2>
                       <span className="shrink-0 font-mono text-[14px] font-semibold tabular-nums text-light-primary-container">
-                        ${studioDraft.price.trim() || '32'}
+                        {formatInr(Number(studioDraft.price.trim()) || 2699)}
                       </span>
                     </div>
                     <p className="mt-0.5 font-mono text-[12px] font-medium text-light-secondary">

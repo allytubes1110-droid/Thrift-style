@@ -2,6 +2,7 @@ import React from 'react';
 import { Check, ShoppingBag } from 'lucide-react';
 import { FilterCategory, Product } from '../types';
 import { buildProductPath, buildShopPath } from '../lib/routes';
+import { formatInr } from '../lib/currency';
 import { ProductImage } from './ProductImage';
 
 interface ShopfrontViewProps {
@@ -244,7 +245,7 @@ export function ShopfrontView({
                           isSoldOut ? 'text-light-on-surface-variant line-through' : 'text-light-primary-container'
                         }`}
                       >
-                        ${item.price}
+                        {formatInr(item.price)}
                       </span>
                     </div>
 
@@ -362,7 +363,7 @@ export function ShopfrontView({
               <div className="flex items-center gap-2.5">
                 <ShoppingBag className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
                 <span className="font-body text-[14px] font-semibold tabular-nums whitespace-nowrap">
-                  {bagItems.length} {bagItems.length === 1 ? 'item' : 'items'} · ${bagTotal}
+                  {bagItems.length} {bagItems.length === 1 ? 'item' : 'items'} · {formatInr(bagTotal)}
                 </span>
               </div>
               <a

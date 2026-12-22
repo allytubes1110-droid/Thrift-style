@@ -19,6 +19,7 @@ import {
   sendOrderEmailViaGmail,
 } from '../lib/gmail';
 import { buildProductPath } from '../lib/routes';
+import { formatInr } from '../lib/currency';
 import { ProductImage } from './ProductImage';
 import { GoogleSignInButton } from './GoogleSignInButton';
 import { SendEmailConfirmDialog } from './SendEmailConfirmDialog';
@@ -94,7 +95,7 @@ export function BagView({
     () =>
       `Preloved Club Order Request (${bagItems.length} ${
         bagItems.length === 1 ? 'item' : 'items'
-      } · $${total})`,
+      } · ${formatInr(total)})`,
     [bagItems.length, total]
   );
 
@@ -103,7 +104,9 @@ export function BagView({
     const email = buyerEmail.trim() || '[your@email.com]';
     const note = buyerNote.trim();
     const lines = bagItems.length
-      ? bagItems.map((item, idx) => `${idx + 1}. ${item.title} (${item.size}) — $${item.price}`)
+      ? bagItems.map(
+          (item, idx) => `${idx + 1}. ${item.title} (${item.size}) — ${formatInr(item.price)}`
+        )
       : ['(No items in bag)'];
 
     return [
@@ -113,7 +116,7 @@ export function BagView({
       '',
       'Selected Items:',
       ...lines,
-      `Total: $${total}`,
+      `Total: ${formatInr(total)}`,
       note ? `\nNote: ${note}` : '',
     ]
       .filter((line) => line !== undefined)
@@ -380,7 +383,7 @@ export function BagView({
                         </h3>
                         <div className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
                           <span className="font-mono text-[14px] font-semibold tabular-nums text-light-primary-container">
-                            ${item.price}
+                            {formatInr(item.price)}
                           </span>
                           <span className="font-mono text-[12px] font-medium text-light-on-surface-variant">
                             Size {item.size}
@@ -409,7 +412,7 @@ export function BagView({
                   Estimated total
                 </span>
                 <span className="font-mono text-[20px] font-semibold tabular-nums text-light-primary-container">
-                  ${total}
+                  {formatInr(total)}
                 </span>
               </div>
             </>
@@ -431,7 +434,8 @@ export function BagView({
         <section className="flex flex-col gap-4">
           <div className="flex items-center justify-between rounded-xl border border-light-outline-variant bg-light-surface-container-low px-4 py-2.5">
             <span className="font-body text-[13px] font-medium tabular-nums text-light-on-surface">
-              {bagItems.length} {bagItems.length === 1 ? 'item' : 'items'} selected · ${total}
+              {bagItems.length} {bagItems.length === 1 ? 'item' : 'items'} selected ·{' '}
+              {formatInr(total)}
             </span>
             <button
               type="button"
@@ -624,8 +628,8 @@ export function BagView({
                 <p className="font-body text-[13px] leading-[19px]">
                   Request <span className="font-mono font-semibold">{confirmation.ref}</span> was
                   emailed in plain text via Gmail for {confirmation.buyerName} (
-                  {confirmation.itemCount} {confirmation.itemCount === 1 ? 'item' : 'items'} · $
-                  {confirmation.total}, {confirmation.handoff}). Seller can reply to{' '}
+                  {confirmation.itemCount} {confirmation.itemCount === 1 ? 'item' : 'items'} ·{' '}
+                  {formatInr(confirmation.total)}, {confirmation.handoff}). Seller can reply to{' '}
                   {confirmation.buyerEmail}.
                 </p>
               </div>

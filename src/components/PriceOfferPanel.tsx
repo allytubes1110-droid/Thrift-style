@@ -20,6 +20,7 @@ import {
 } from '../lib/gmail';
 import { GoogleSignInButton } from './GoogleSignInButton';
 import { SendEmailConfirmDialog } from './SendEmailConfirmDialog';
+import { formatInr } from '../lib/currency';
 
 const STORAGE_OFFERS = 'preloved_club_offers_v1';
 
@@ -145,16 +146,18 @@ export function PriceOfferPanel({
 
   const emailSubject = useMemo(
     () =>
-      `Preloved Club Price Offer: ${product.title} ($${
+      `Preloved Club Price Offer: ${product.title} (${formatInr(
         isValidAmount ? roundedOffer : defaultSuggested
-      })`,
+      )})`,
     [defaultSuggested, isValidAmount, product.title, roundedOffer]
   );
 
   const offerBodyText = useMemo(() => {
     const buyer = buyerName.trim() || '[Your Name]';
     const email = buyerEmail.trim() || '[your@email.com]';
-    const amountLabel = isValidAmount ? `$${roundedOffer} (${discountPct}% off)` : '[Offer Price]';
+    const amountLabel = isValidAmount
+      ? `${formatInr(roundedOffer)} (${discountPct}% off)`
+      : '[Offer Price]';
     const trimmedNote = note.trim();
 
     return [
@@ -162,7 +165,7 @@ export function PriceOfferPanel({
       `From: ${buyer} (${email})`,
       '',
       `Price Offer for: ${product.title} (Size ${product.size})`,
-      `Listed Price: $${product.price}`,
+      `Listed Price: ${formatInr(product.price)}`,
       `Offered Price: ${amountLabel}`,
       trimmedNote ? `Message: ${trimmedNote}` : '',
       '',
@@ -239,7 +242,9 @@ export function PriceOfferPanel({
     setSentNotice(null);
 
     if (!isValidAmount) {
-      setSendError(`Enter an offer between $1 and $${product.price - 1} to negotiate.`);
+      setSendError(
+        `Enter an offer between ₹1 and ${formatInr(product.price - 1)} to negotiate.`
+      );
       return;
     }
 
@@ -269,7 +274,7 @@ export function PriceOfferPanel({
       saveOfferRecord(pendingRef, 'sent');
       setConfirmOpen(false);
       setSentNotice(
-        `Offer ${pendingRef} for $${roundedOffer} was emailed to ${RECIPIENT_EMAIL}.`
+        `Offer ${pendingRef} for ${formatInr(roundedOffer)} was emailed to ${RECIPIENT_EMAIL}.`
       );
       setNote('');
     } catch (error) {
@@ -304,7 +309,7 @@ export function PriceOfferPanel({
         <Tag className="h-4 w-4 text-light-primary-container" strokeWidth={2} aria-hidden="true" />
         <span>
           {latestOffer
-            ? `Negotiate price (last offer $${latestOffer.offeredPrice})`
+            ? `Negotiate price (last offer ${formatInr(latestOffer.offeredPrice)})`
             : 'Make an offer / Negotiate'}
         </span>
       </button>
@@ -319,8 +324,11 @@ export function PriceOfferPanel({
             Make an offer
           </h3>
           <p className="font-body text-[12px] leading-[17px] text-light-on-surface-variant">
-            Listed at <span className="font-mono font-semibold tabular-nums">${product.price}</span>.
-            Send a plain-text offer to{' '}
+            Listed at{' '}
+            <span className="font-mono font-semibold tabular-nums">
+              {formatInr(product.price)}
+            </span>
+            . Send a plain-text offer to{' '}
             <span className="font-mono text-light-secondary">{RECIPIENT_EMAIL}</span>.
           </p>
         </div>
@@ -353,7 +361,7 @@ export function PriceOfferPanel({
                     : 'border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary'
                 }`}
               >
-                ${preset.price} (-{preset.pct}%)
+                {formatInr(preset.price)} (-{preset.pct}%)
               </button>
             );
           })}
@@ -393,7 +401,7 @@ export function PriceOfferPanel({
         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
           <label className="flex flex-col gap-1">
             <span className="font-body text-[12px] font-semibold text-light-on-surface">
-              Your offer ($)
+              Your offer (₹)
             </span>
             <input
               type="number"
@@ -432,13 +440,14 @@ export function PriceOfferPanel({
               isLowOffer ? 'text-light-error' : 'text-light-secondary'
             }`}
           >
-            Offering <span className="font-mono font-semibold">${roundedOffer}</span> ({discountPct}%
-            below ${product.price}).{isLowOffer ? ' Low offer — seller may counter or decline.' : ''}
+            Offering <span className="font-mono font-semibold">{formatInr(roundedOffer)}</span> (
+            {discountPct}% below {formatInr(product.price)}).
+            {isLowOffer ? ' Low offer — seller may counter or decline.' : ''}
           </p>
         ) : (
           offerAmount.trim() !== '' && (
             <p className="font-body text-[12px] text-light-error">
-              Enter a whole dollar offer below ${product.price}.
+              Enter a whole rupee offer below {formatInr(product.price)}.
             </p>
           )
         )}
@@ -550,7 +559,7 @@ export function PriceOfferPanel({
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-mono text-[13px] font-semibold tabular-nums text-light-primary-container">
-                      ${offer.offeredPrice}
+                      {formatInr(offer.offeredPrice)}
                     </span>
                     <span className="font-mono text-[11px] text-light-on-surface-variant">
                       {offer.ref} · {formatOfferDate(offer.createdAt)}
@@ -576,9 +585,13 @@ export function PriceOfferPanel({
                 <button
                   type="button"
                   onClick={() => {
-                    const bump = Math.min(product.price - 1, offer.offeredPrice + 2);
+                    const bump = Math.min(product.price - 1, offer.offeredPrice + 100);
                     setOfferAmount(String(Math.max(1, bump)));
-                    setNote(offer.note ? `Revised from $${offer.offeredPrice}: ${offer.note}` : `Revising my $${offer.offeredPrice} offer.`);
+                    setNote(
+                      offer.note
+                        ? `Revised from ${formatInr(offer.offeredPrice)}: ${offer.note}`
+                        : `Revising my ${formatInr(offer.offeredPrice)} offer.`
+                    );
                   }}
                   className="self-start cursor-pointer font-body text-[11px] font-semibold text-light-primary-container hover:underline"
                 >

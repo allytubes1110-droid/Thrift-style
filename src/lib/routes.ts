@@ -1,5 +1,6 @@
 import { AppView, FilterCategory, Product, SellerStudioMode } from '../types';
 import { getBlogBySlug } from '../data/blogs';
+import { formatInr } from './currency';
 
 export type BagStep = 1 | 2;
 export type SellTab = 'add' | 'listings';
@@ -390,7 +391,7 @@ function buildProductDescription(product: Product, mode: 'item' | 'edit'): strin
         ];
 
   const makeBase = (title: string) =>
-    `${prefix}${title} ($${product.price}, size ${product.size}) at Preloved Club.`;
+    `${prefix}${title} (${formatInr(product.price)}, size ${product.size}) at Preloved Club.`;
 
   // First try keeping the entire title intact and choosing the best-fitting ending
   const fullBase = makeBase(cleanTitle);

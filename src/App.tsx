@@ -5,6 +5,7 @@ import {
   DEFAULT_PRODUCTS,
   STORAGE_BAG,
   STORAGE_CATALOG_SEED,
+  STORAGE_CURRENCY_INR,
   STORAGE_PRODUCTS,
   normalizeProductImages,
   safeReadStorage,
@@ -32,19 +33,35 @@ import { ProductDetailModal } from './components/ProductDetailModal';
 function loadInitialProducts(): Product[] {
   const stored = safeReadStorage<Product[] | null>(STORAGE_PRODUCTS, null);
   const seeded = safeReadStorage<boolean>(STORAGE_CATALOG_SEED, false);
+  const migratedInr = safeReadStorage<boolean>(STORAGE_CURRENCY_INR, false);
 
   if (Array.isArray(stored) && stored.length > 0) {
-    const normalized = normalizeProductImages(stored);
+    let list = normalizeProductImages(stored);
     if (!seeded) {
-      const existingIds = new Set(normalized.map((p) => p.id));
+      const existingIds = new Set(list.map((p) => p.id));
       const newItems = DEFAULT_PRODUCTS.filter((p) => !existingIds.has(p.id));
       safeWriteStorage(STORAGE_CATALOG_SEED, true);
-      return newItems.length > 0 ? [...normalized, ...newItems] : normalized;
+      list = newItems.length > 0 ? [...list, ...newItems] : list;
     }
-    return normalized;
+    if (!migratedInr) {
+      const defaultPriceById = new Map(DEFAULT_PRODUCTS.map((p) => [p.id, p.price]));
+      list = list.map((p) => {
+        const defaultPrice = defaultPriceById.get(p.id);
+        if (defaultPrice !== undefined && p.price < 200) {
+          return { ...p, price: defaultPrice };
+        }
+        if (defaultPrice === undefined && p.price < 200) {
+          return { ...p, price: Math.round(p.price * 84) };
+        }
+        return p;
+      });
+      safeWriteStorage(STORAGE_CURRENCY_INR, true);
+    }
+    return list;
   }
 
   safeWriteStorage(STORAGE_CATALOG_SEED, true);
+  safeWriteStorage(STORAGE_CURRENCY_INR, true);
   return DEFAULT_PRODUCTS;
 }
 
