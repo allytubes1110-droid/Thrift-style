@@ -4,9 +4,34 @@ export type FilterCategory = 'All' | Category;
 
 export type Condition = 'Like new' | 'Gently worn' | 'Vintage fade';
 
-export type AppView = 'shop' | 'sell' | 'bag';
+export type AppView = 'shop' | 'blog' | 'sell' | 'bag';
 
 export type SellerStudioMode = 'inventory' | 'tabbed';
+
+export interface BlogSection {
+  heading: string;
+  body: string;
+  bullets?: string[];
+  isQa?: boolean;
+}
+
+export interface BlogPost {
+  id: string;
+  slug: string;
+  topic: string;
+  title: string;
+  seoTitle: string;
+  metaDescription: string;
+  excerpt: string;
+  readTime: string;
+  publishedDate: string;
+  image: string;
+  altText: string;
+  relatedCategory: FilterCategory;
+  relatedCategoryLabel: string;
+  intro: string;
+  sections: BlogSection[];
+}
 
 export interface Product {
   id: string;

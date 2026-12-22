@@ -15,6 +15,7 @@ import {
   ParsedRoute,
   SellTab,
   buildBagPath,
+  buildBlogPath,
   buildProductPath,
   buildSellPath,
   buildShopPath,
@@ -23,6 +24,7 @@ import {
 } from './lib/routes';
 import { Header } from './components/Header';
 import { ShopfrontView } from './components/ShopfrontView';
+import { BlogView } from './components/BlogView';
 import { SellView } from './components/SellView';
 import { BagView } from './components/BagView';
 import { ProductDetailModal } from './components/ProductDetailModal';
@@ -155,11 +157,17 @@ export default function App() {
   const handleNavigateView = (view: AppView) => {
     if (view === 'shop') {
       navigateToPath('/shop', { scrollTop: true });
+    } else if (view === 'blog') {
+      navigateToPath('/blog', { scrollTop: true });
     } else if (view === 'sell') {
       navigateToPath('/sell', { scrollTop: true });
     } else {
       navigateToPath('/bag', { scrollTop: true });
     }
+  };
+
+  const handleOpenBlogPost = (slug: string | null) => {
+    navigateToPath(buildBlogPath(slug), { scrollTop: true });
   };
 
   const handleCategoryChange = (category: FilterCategory) => {
@@ -246,6 +254,15 @@ export default function App() {
             onToggleBag={handleToggleBag}
             onSelectProduct={handleSelectProduct}
             onOpenBag={() => handleNavigateView('bag')}
+            onOpenBlog={() => handleNavigateView('blog')}
+          />
+        )}
+
+        {route.view === 'blog' && (
+          <BlogView
+            activeSlug={route.blogSlug}
+            onOpenPost={handleOpenBlogPost}
+            onBrowseCategory={(category) => navigateToPath(buildShopPath(category), { scrollTop: true })}
           />
         )}
 

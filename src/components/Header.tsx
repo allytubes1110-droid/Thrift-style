@@ -33,12 +33,12 @@ export function Header({ activeView, bagCount, onNavigate }: HeaderProps) {
           </span>
         </a>
 
-        <nav aria-label="Primary navigation" className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+        <nav aria-label="Primary navigation" className="flex shrink-0 items-center gap-1 sm:gap-2">
           <a
             href="/shop"
             onClick={handleLinkClick('shop')}
             aria-current={activeView === 'shop' ? 'page' : undefined}
-            className={`shrink-0 cursor-pointer rounded-full px-3.5 py-1.5 font-body text-[12px] font-semibold transition-colors duration-120 whitespace-nowrap sm:px-4 sm:text-[13px] ${
+            className={`shrink-0 cursor-pointer rounded-full px-2.5 py-1.5 font-body text-[12px] font-semibold transition-colors duration-120 whitespace-nowrap sm:px-4 sm:text-[13px] ${
               activeView === 'shop'
                 ? 'bg-light-primary text-light-on-primary'
                 : 'border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container'
@@ -48,10 +48,23 @@ export function Header({ activeView, bagCount, onNavigate }: HeaderProps) {
           </a>
 
           <a
+            href="/blog"
+            onClick={handleLinkClick('blog')}
+            aria-current={activeView === 'blog' ? 'page' : undefined}
+            className={`shrink-0 cursor-pointer rounded-full px-2.5 py-1.5 font-body text-[12px] font-semibold transition-colors duration-120 whitespace-nowrap sm:px-4 sm:text-[13px] ${
+              activeView === 'blog'
+                ? 'bg-light-primary text-light-on-primary'
+                : 'border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container'
+            }`}
+          >
+            Blog
+          </a>
+
+          <a
             href="/sell"
             onClick={handleLinkClick('sell')}
             aria-current={activeView === 'sell' ? 'page' : undefined}
-            className={`shrink-0 cursor-pointer rounded-full px-3.5 py-1.5 font-body text-[12px] font-semibold transition-colors duration-120 whitespace-nowrap sm:px-4 sm:text-[13px] ${
+            className={`shrink-0 cursor-pointer rounded-full px-2.5 py-1.5 font-body text-[12px] font-semibold transition-colors duration-120 whitespace-nowrap sm:px-4 sm:text-[13px] ${
               activeView === 'sell'
                 ? 'bg-light-primary text-light-on-primary'
                 : 'border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container'
@@ -64,7 +77,7 @@ export function Header({ activeView, bagCount, onNavigate }: HeaderProps) {
             href="/bag"
             onClick={handleLinkClick('bag')}
             aria-current={activeView === 'bag' ? 'page' : undefined}
-            className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 font-body text-[12px] font-semibold transition-colors duration-120 whitespace-nowrap sm:px-4 sm:text-[13px] ${
+            className={`inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full px-2.5 py-1.5 font-body text-[12px] font-semibold transition-colors duration-120 whitespace-nowrap sm:gap-1.5 sm:px-4 sm:text-[13px] ${
               activeView === 'bag'
                 ? 'bg-light-primary text-light-on-primary'
                 : 'border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container'

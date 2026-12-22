@@ -1,4 +1,5 @@
 import { AppView, FilterCategory, Product, SellerStudioMode } from '../types';
+import { getBlogBySlug } from '../data/blogs';
 
 export type BagStep = 1 | 2;
 export type SellTab = 'add' | 'listings';
@@ -7,6 +8,7 @@ export interface ParsedRoute {
   view: AppView;
   category: FilterCategory;
   productId: string | null;
+  blogSlug: string | null;
   bagStep: BagStep;
   studioMode: SellerStudioMode;
   sellTab: SellTab;
@@ -98,6 +100,10 @@ export function buildProductPath(product: Product): string {
   return `/item/${getProductSlug(product)}`;
 }
 
+export function buildBlogPath(slug?: string | null): string {
+  return slug ? `/blog/${slug}` : '/blog';
+}
+
 export function buildBagPath(step: BagStep = 1): string {
   return step === 2 ? '/bag/send-order' : '/bag';
 }
@@ -138,6 +144,7 @@ export function parsePathname(rawPathname: string, products: Product[]): ParsedR
       view: 'shop',
       category: 'All',
       productId: null,
+      blogSlug: null,
       bagStep: 1,
       studioMode: 'inventory',
       sellTab: 'add',
@@ -154,6 +161,7 @@ export function parsePathname(rawPathname: string, products: Product[]): ParsedR
         view: 'shop',
         category: candidate,
         productId: null,
+        blogSlug: null,
         bagStep: 1,
         studioMode: 'inventory',
         sellTab: 'add',
@@ -161,6 +169,37 @@ export function parsePathname(rawPathname: string, products: Product[]): ParsedR
         canonicalPath: buildShopPath(candidate),
       };
     }
+  }
+
+  // Blog hub and article pages: /blog, /blog/<slug>
+  if (parts[0] === 'blog') {
+    if (parts[1]) {
+      const post = getBlogBySlug(parts[1]);
+      if (post) {
+        return {
+          view: 'blog',
+          category: 'All',
+          productId: null,
+          blogSlug: post.slug,
+          bagStep: 1,
+          studioMode: 'inventory',
+          sellTab: 'add',
+          editProductId: null,
+          canonicalPath: buildBlogPath(post.slug),
+        };
+      }
+    }
+    return {
+      view: 'blog',
+      category: 'All',
+      productId: null,
+      blogSlug: null,
+      bagStep: 1,
+      studioMode: 'inventory',
+      sellTab: 'add',
+      editProductId: null,
+      canonicalPath: '/blog',
+    };
   }
 
   // Product detail page: /item/<slug>
@@ -172,6 +211,7 @@ export function parsePathname(rawPathname: string, products: Product[]): ParsedR
         view: 'shop',
         category: 'All',
         productId: matched.id,
+        blogSlug: null,
         bagStep: 1,
         studioMode: 'inventory',
         sellTab: 'add',
@@ -188,6 +228,7 @@ export function parsePathname(rawPathname: string, products: Product[]): ParsedR
       view: 'bag',
       category: 'All',
       productId: null,
+      blogSlug: null,
       bagStep: isStep2 ? 2 : 1,
       studioMode: 'inventory',
       sellTab: 'add',
@@ -203,6 +244,7 @@ export function parsePathname(rawPathname: string, products: Product[]): ParsedR
         view: 'sell',
         category: 'All',
         productId: null,
+        blogSlug: null,
         bagStep: 1,
         studioMode: 'tabbed',
         sellTab: 'add',
@@ -216,6 +258,7 @@ export function parsePathname(rawPathname: string, products: Product[]): ParsedR
         view: 'sell',
         category: 'All',
         productId: null,
+        blogSlug: null,
         bagStep: 1,
         studioMode: 'tabbed',
         sellTab: 'listings',
@@ -231,6 +274,7 @@ export function parsePathname(rawPathname: string, products: Product[]): ParsedR
           view: 'sell',
           category: 'All',
           productId: null,
+          blogSlug: null,
           bagStep: 1,
           studioMode: 'tabbed',
           sellTab: 'add',
@@ -242,6 +286,7 @@ export function parsePathname(rawPathname: string, products: Product[]): ParsedR
         view: 'sell',
         category: 'All',
         productId: null,
+        blogSlug: null,
         bagStep: 1,
         studioMode: 'tabbed',
         sellTab: 'listings',
@@ -254,6 +299,7 @@ export function parsePathname(rawPathname: string, products: Product[]): ParsedR
       view: 'sell',
       category: 'All',
       productId: null,
+      blogSlug: null,
       bagStep: 1,
       studioMode: 'inventory',
       sellTab: 'add',
@@ -267,6 +313,7 @@ export function parsePathname(rawPathname: string, products: Product[]): ParsedR
     view: 'shop',
     category: 'All',
     productId: null,
+    blogSlug: null,
     bagStep: 1,
     studioMode: 'inventory',
     sellTab: 'add',
@@ -385,6 +432,25 @@ export function getPageSeo(route: ParsedRoute, products: Product[]): PageSeo {
         keywords: DEFAULT_KEYWORDS,
       };
     }
+  }
+
+  if (route.view === 'blog') {
+    if (route.blogSlug) {
+      const post = getBlogBySlug(route.blogSlug);
+      if (post) {
+        return {
+          title: post.seoTitle,
+          description: post.metaDescription,
+          keywords: DEFAULT_KEYWORDS,
+        };
+      }
+    }
+    return {
+      title: 'Thrifting Journal: Guides, Tips & Care | Preloved Club',
+      description:
+        'Explore our thrifting journal with guides on tips, pros and cons, starter needs, sustainability, and shopping right. Read preloved clothes guides now.',
+      keywords: DEFAULT_KEYWORDS,
+    };
   }
 
   if (route.view === 'bag') {

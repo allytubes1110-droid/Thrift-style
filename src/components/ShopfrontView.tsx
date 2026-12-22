@@ -12,6 +12,7 @@ interface ShopfrontViewProps {
   onToggleBag: (id: string) => void;
   onSelectProduct: (id: string) => void;
   onOpenBag: () => void;
+  onOpenBlog?: () => void;
 }
 
 const FILTER_OPTIONS: { label: string; value: FilterCategory }[] = [
@@ -93,6 +94,7 @@ export function ShopfrontView({
   onToggleBag,
   onSelectProduct,
   onOpenBag,
+  onOpenBlog,
 }: ShopfrontViewProps) {
   const handleCategoryLink =
     (category: FilterCategory) => (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -294,6 +296,32 @@ export function ShopfrontView({
             </p>
           </article>
         ))}
+      </section>
+
+      {/* Link to Thrifting Journal Blog */}
+      <section className="flex flex-col items-start justify-between gap-3 rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-4 sm:flex-row sm:items-center sm:p-5">
+        <div className="flex flex-col gap-0.5">
+          <h2 className="font-headline text-[18px] font-semibold leading-[24px] text-light-on-surface">
+            New to thrifting? Read our journal guides
+          </h2>
+          <p className="font-body text-[13px] leading-[20px] text-light-on-surface-variant">
+            Explore five guides covering thrifting tips, pros and cons, starter needs,
+            sustainability, and how to thrift right.
+          </p>
+        </div>
+        <a
+          href="/blog"
+          onClick={(e) => {
+            if (!onOpenBlog || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+              return;
+            }
+            e.preventDefault();
+            onOpenBlog();
+          }}
+          className="shrink-0 cursor-pointer rounded-full border border-light-outline-variant bg-light-surface-container-low px-4 py-2 font-body text-[13px] font-semibold text-light-primary-container transition-colors duration-120 hover:bg-light-surface-container whitespace-nowrap"
+        >
+          Read thrifting journal
+        </a>
       </section>
 
       {/* Sticky Bottom Bag Bar */}
