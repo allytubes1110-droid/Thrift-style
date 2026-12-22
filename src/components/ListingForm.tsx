@@ -80,7 +80,7 @@ export function ListingForm({
             required
             value={draft.price}
             onChange={(e) => onChange({ ...draft, price: e.target.value })}
-            placeholder="599"
+            placeholder="1199"
             className="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-mono text-[14px] font-semibold tabular-nums text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary"
           />
         </label>

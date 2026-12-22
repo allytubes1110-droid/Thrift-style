@@ -113,7 +113,7 @@ export function SellView({
       id,
       slug,
       title,
-      price: Math.max(1, Number(draft.price) || 499),
+      price: Math.max(1, Number(draft.price) || 999),
       size: draft.size.trim(),
       category: draft.category,
       condition: draft.condition,
@@ -446,7 +446,7 @@ export function SellView({
                         {studioDraft.title.trim() || 'Vintage Corduroy Overshirt'}
                       </h2>
                       <span className="shrink-0 font-mono text-[14px] font-semibold tabular-nums text-light-primary-container">
-                        {formatInr(Number(studioDraft.price.trim()) || 599)}
+                        {formatInr(Number(studioDraft.price.trim()) || 1199)}
                       </span>
                     </div>
                     <p className="mt-0.5 font-mono text-[12px] font-medium text-light-secondary">
