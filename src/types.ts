@@ -59,3 +59,19 @@ export interface OrderConfirmation {
   itemCount: number;
   total: number;
 }
+
+export type OfferStatus = 'sent' | 'email-draft';
+
+export interface PriceOffer {
+  id: string;
+  ref: string;
+  productId: string;
+  productTitle: string;
+  listedPrice: number;
+  offeredPrice: number;
+  buyerName: string;
+  buyerEmail: string;
+  note: string;
+  status: OfferStatus;
+  createdAt: string;
+}

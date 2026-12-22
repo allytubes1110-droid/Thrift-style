@@ -1,7 +1,8 @@
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Check, ShoppingBag, X } from 'lucide-react';
 import { Product } from '../types';
 import { ProductImage } from './ProductImage';
+import { PriceOfferPanel } from './PriceOfferPanel';
 
 interface ProductDetailModalProps {
   product: Product | null;
@@ -18,13 +19,23 @@ export function ProductDetailModal({
   onToggleBag,
   onGoToBag,
 }: ProductDetailModalProps) {
+  const [offerOpen, setOfferOpen] = useState(false);
+  const confirmDialogOpenRef = useRef(false);
+
+  useEffect(() => {
+    setOfferOpen(false);
+    confirmDialogOpenRef.current = false;
+  }, [product?.id]);
+
   useEffect(() => {
     if (!product) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
     const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape' && !confirmDialogOpenRef.current) {
+        onClose();
+      }
     };
     window.addEventListener('keydown', handleKey);
 
@@ -147,7 +158,7 @@ export function ProductDetailModal({
             </div>
           </div>
 
-          {/* Bag Actions */}
+          {/* Bag & Price Negotiation Actions */}
           <div className="flex flex-col gap-2.5 pt-2">
             <button
               type="button"
@@ -165,6 +176,17 @@ export function ProductDetailModal({
               )}
               <span>{inBag ? 'In bag — Remove' : 'Add to bag'}</span>
             </button>
+
+            {product.price > 1 && (
+              <PriceOfferPanel
+                product={product}
+                open={offerOpen}
+                onOpenChange={setOfferOpen}
+                onDialogOpenChange={(isOpen) => {
+                  confirmDialogOpenRef.current = isOpen;
+                }}
+              />
+            )}
 
             {inBag && (
               <a

@@ -8,6 +8,7 @@ interface SendEmailConfirmDialogProps {
   subject: string;
   bodyText: string;
   sending: boolean;
+  title?: string;
   onCancel: () => void;
   onConfirm: () => void;
 }
@@ -19,6 +20,7 @@ export function SendEmailConfirmDialog({
   subject,
   bodyText,
   sending,
+  title = 'Send this order email?',
   onCancel,
   onConfirm,
 }: SendEmailConfirmDialogProps) {
@@ -35,7 +37,7 @@ export function SendEmailConfirmDialog({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-light-on-surface/50 p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-[60] flex items-center justify-center bg-light-on-surface/55 p-4 backdrop-blur-[2px]"
       onClick={() => {
         if (!sending) onCancel();
       }}
@@ -53,7 +55,7 @@ export function SendEmailConfirmDialog({
               id="send-email-confirm-title"
               className="font-headline text-[20px] font-semibold leading-[26px] tracking-[-0.1px] text-light-on-surface"
             >
-              Send this order email?
+              {title}
             </h2>
             <p className="mt-0.5 font-body text-[13px] leading-[19px] text-light-on-surface-variant">
               This will send a plain-text email from your Gmail account.
