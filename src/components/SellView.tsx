@@ -15,6 +15,7 @@ interface SellViewProps {
   onSellRouteChange: (mode: SellerStudioMode, tab?: SellTab, editProduct?: Product | null) => void;
   onSaveProduct: (product: Product, isNew: boolean) => void;
   onRemoveProduct: (id: string) => void;
+  onToggleSoldOut: (id: string) => void;
 }
 
 function createEmptyDraft(): ListingDraft {
@@ -28,6 +29,7 @@ function createEmptyDraft(): ListingDraft {
     image: PHOTO_OPTIONS[0].value,
     altText: '',
     description: '',
+    soldOut: false,
   };
 }
 
@@ -42,6 +44,7 @@ function productToDraft(item: Product): ListingDraft {
     image: item.image,
     altText: item.altText || '',
     description: item.description,
+    soldOut: Boolean(item.soldOut),
   };
 }
 
@@ -53,6 +56,7 @@ export function SellView({
   onSellRouteChange,
   onSaveProduct,
   onRemoveProduct,
+  onToggleSoldOut,
 }: SellViewProps) {
   // Inventory-first modal state
   const [modalOpen, setModalOpen] = useState(false);
@@ -115,6 +119,7 @@ export function SellView({
       image: draft.image,
       altText: draft.altText.trim() || undefined,
       description: draft.description.trim(),
+      soldOut: draft.soldOut,
     };
     onSaveProduct(payload, isNew);
     showToast(isNew ? 'New item published to shopfront.' : 'Listing updated across shopfront.');
@@ -186,13 +191,24 @@ export function SellView({
                   ${item.price}
                 </span>
               </div>
-              <p className="mt-0.5 font-mono text-[12px] font-medium text-light-secondary">
-                {item.size} · {item.condition}
-              </p>
+              <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1">
+                <p className="font-mono text-[12px] font-medium text-light-secondary">
+                  {item.size} · {item.condition}
+                </p>
+                <span
+                  className={`rounded-full px-2 py-0.5 font-mono text-[11px] font-medium ${
+                    item.soldOut
+                      ? 'bg-light-error-container text-light-on-error-container'
+                      : 'bg-light-secondary-container text-light-on-secondary-container'
+                  }`}
+                >
+                  {item.soldOut ? 'Sold out' : 'Available'}
+                </span>
+              </div>
               <p className="mt-1 line-clamp-2 font-body text-[12px] leading-[18px] text-light-on-surface-variant">
                 {item.description}
               </p>
-              <div className="mt-2.5 flex items-center gap-2">
+              <div className="mt-2.5 flex flex-wrap items-center gap-2">
                 {studioMode === 'tabbed' ? (
                   <a
                     href={buildSellPath('tabbed', 'add', item)}
@@ -218,6 +234,18 @@ export function SellView({
                     <span>Edit</span>
                   </button>
                 )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    onToggleSoldOut(item.id);
+                    showToast(
+                      item.soldOut ? 'Listing marked as available.' : 'Listing marked as sold out.'
+                    );
+                  }}
+                  className="inline-flex cursor-pointer items-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-3 py-1 font-body text-[12px] font-semibold text-light-primary-container transition-colors duration-120 hover:bg-light-surface-container-low whitespace-nowrap"
+                >
+                  {item.soldOut ? 'Mark available' : 'Mark sold out'}
+                </button>
                 <button
                   type="button"
                   onClick={() => setPendingRemove(item)}

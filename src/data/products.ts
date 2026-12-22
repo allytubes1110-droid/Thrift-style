@@ -157,6 +157,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
     altText:
       'Wheel-thrown speckled stoneware ceramic coffee mug with cream glaze and exposed terracotta foot resting on pale linen.',
     description: 'Wheel-thrown ceramic mug with warm cream glaze and unglazed clay foot.',
+    soldOut: true,
   },
   {
     id: 'item-7',

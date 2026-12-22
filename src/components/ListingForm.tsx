@@ -13,6 +13,7 @@ export interface ListingDraft {
   image: string;
   altText: string;
   description: string;
+  soldOut: boolean;
 }
 
 interface ListingFormProps {
@@ -204,6 +205,42 @@ export function ListingForm({
           className="w-full resize-none rounded-lg border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-body text-[14px] leading-[21px] text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary"
         />
       </label>
+
+      <div className="flex flex-col gap-1">
+        <span className="font-body text-[12px] font-semibold leading-[16px] tracking-[0.2px] text-light-on-surface">
+          Availability
+        </span>
+        <div
+          role="group"
+          aria-label="Product availability"
+          className="grid grid-cols-2 gap-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-low p-1"
+        >
+          <button
+            type="button"
+            aria-pressed={!draft.soldOut}
+            onClick={() => onChange({ ...draft, soldOut: false })}
+            className={`cursor-pointer rounded-full px-3 py-1.5 font-body text-[12px] font-semibold transition-colors duration-120 whitespace-nowrap ${
+              !draft.soldOut
+                ? 'bg-light-primary text-light-on-primary'
+                : 'text-light-on-surface hover:bg-light-surface-container'
+            }`}
+          >
+            Available
+          </button>
+          <button
+            type="button"
+            aria-pressed={draft.soldOut}
+            onClick={() => onChange({ ...draft, soldOut: true })}
+            className={`cursor-pointer rounded-full px-3 py-1.5 font-body text-[12px] font-semibold transition-colors duration-120 whitespace-nowrap ${
+              draft.soldOut
+                ? 'bg-light-error text-light-on-error'
+                : 'text-light-on-surface hover:bg-light-surface-container'
+            }`}
+          >
+            Sold out
+          </button>
+        </div>
+      </div>
 
       {onCancel ? (
         <div className="flex items-center justify-end gap-2 pt-1">

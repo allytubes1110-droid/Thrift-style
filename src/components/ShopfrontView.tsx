@@ -185,6 +185,7 @@ export function ShopfrontView({
         >
           {filteredProducts.map((item) => {
             const inBag = bag.includes(item.id);
+            const isSoldOut = Boolean(item.soldOut);
 
             return (
               <article
@@ -198,17 +199,24 @@ export function ShopfrontView({
                     e.stopPropagation();
                     onSelectProduct(item.id);
                   }}
-                  aria-label={`View enlarged details for ${item.title}`}
+                  aria-label={`View enlarged details for ${item.title}${isSoldOut ? ' (Sold out)' : ''}`}
                   className="relative block w-full cursor-pointer overflow-hidden bg-light-surface-container-low text-left"
                 >
                   <ProductImage
                     src={item.image}
                     alt={item.altText?.trim() || item.title}
-                    className="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                    className={`aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02] ${
+                      isSoldOut ? 'opacity-75 grayscale-[30%]' : ''
+                    }`}
                   />
                   <span className="absolute top-3 left-3 rounded-full border border-light-outline-variant bg-light-surface-container-lowest/95 px-3 py-1 font-mono text-[12px] font-medium leading-[16px] tracking-[0.3px] text-light-secondary">
                     {item.category}
                   </span>
+                  {isSoldOut && (
+                    <span className="absolute top-3 right-3 rounded-full bg-light-error px-3 py-1 font-mono text-[12px] font-semibold leading-[16px] text-light-on-error shadow-sm">
+                      Sold out
+                    </span>
+                  )}
                 </button>
 
                 <div className="flex flex-1 flex-col gap-2.5 p-4 sm:p-5">
@@ -231,7 +239,11 @@ export function ShopfrontView({
                           {item.title}
                         </a>
                       </h2>
-                      <span className="shrink-0 font-mono text-[18px] font-semibold leading-[24px] tabular-nums text-light-primary-container">
+                      <span
+                        className={`shrink-0 font-mono text-[18px] font-semibold leading-[24px] tabular-nums ${
+                          isSoldOut ? 'text-light-on-surface-variant line-through' : 'text-light-primary-container'
+                        }`}
+                      >
                         ${item.price}
                       </span>
                     </div>
@@ -243,6 +255,15 @@ export function ShopfrontView({
                       <span className="rounded-full bg-light-secondary-container px-2.5 py-0.5 font-mono text-[12px] font-medium leading-[16px] text-light-on-secondary-container">
                         {item.condition}
                       </span>
+                      <span
+                        className={`rounded-full px-2.5 py-0.5 font-mono text-[12px] font-medium leading-[16px] ${
+                          isSoldOut
+                            ? 'bg-light-error-container text-light-on-error-container'
+                            : 'border border-light-outline-variant bg-light-surface-container-lowest text-light-secondary'
+                        }`}
+                      >
+                        {isSoldOut ? 'Sold out' : 'Available'}
+                      </span>
                     </div>
 
                     <p className="font-body text-[14px] leading-[21px] text-light-on-surface-variant text-pretty">
@@ -253,22 +274,31 @@ export function ShopfrontView({
                   <div className="mt-auto pt-2">
                     <button
                       type="button"
+                      disabled={isSoldOut && !inBag}
                       onClick={(e) => {
                         e.stopPropagation();
                         onToggleBag(item.id);
                       }}
-                      className={`inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-2.5 font-body text-[14px] font-semibold transition-colors duration-120 whitespace-nowrap ${
-                        inBag
-                          ? 'bg-light-secondary-container text-light-on-secondary-container hover:bg-light-surface-variant'
-                          : 'bg-light-primary text-light-on-primary hover:bg-light-primary-container'
+                      className={`inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-2.5 font-body text-[14px] font-semibold transition-colors duration-120 whitespace-nowrap ${
+                        isSoldOut && !inBag
+                          ? 'cursor-not-allowed border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant opacity-80'
+                          : inBag
+                            ? 'cursor-pointer bg-light-secondary-container text-light-on-secondary-container hover:bg-light-surface-variant'
+                            : 'cursor-pointer bg-light-primary text-light-on-primary hover:bg-light-primary-container'
                       }`}
                     >
-                      {inBag ? (
-                        <Check className="h-4 w-4" strokeWidth={2.4} aria-hidden="true" />
+                      {isSoldOut && !inBag ? (
+                        <span>Sold out</span>
                       ) : (
-                        <ShoppingBag className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                        <>
+                          {inBag ? (
+                            <Check className="h-4 w-4" strokeWidth={2.4} aria-hidden="true" />
+                          ) : (
+                            <ShoppingBag className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                          )}
+                          <span>{inBag ? 'In bag' : 'Add to bag'}</span>
+                        </>
                       )}
-                      <span>{inBag ? 'In bag' : 'Add to bag'}</span>
                     </button>
                   </div>
                 </div>

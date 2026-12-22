@@ -48,6 +48,7 @@ export function ProductDetailModal({
   if (!product) return null;
 
   const altText = product.altText?.trim() || product.title;
+  const isSoldOut = Boolean(product.soldOut);
 
   return (
     <div
@@ -77,11 +78,18 @@ export function ProductDetailModal({
             src={product.image}
             alt={altText}
             eager
-            className="h-72 w-full object-cover sm:h-96 md:h-full md:max-h-[82vh] md:min-h-[440px]"
+            className={`h-72 w-full object-cover sm:h-96 md:h-full md:max-h-[82vh] md:min-h-[440px] ${
+              isSoldOut ? 'opacity-75 grayscale-[30%]' : ''
+            }`}
           />
           <span className="absolute top-3 left-3 rounded-full border border-light-outline-variant bg-light-surface-container-lowest/95 px-3 py-1 font-mono text-[12px] font-medium leading-[16px] tracking-[0.3px] text-light-secondary">
             {product.category}
           </span>
+          {isSoldOut && (
+            <span className="absolute bottom-3 left-3 rounded-full bg-light-error px-3 py-1 font-mono text-[12px] font-semibold leading-[16px] text-light-on-error shadow-sm">
+              Sold out
+            </span>
+          )}
         </div>
 
         {/* Item Details */}
@@ -98,14 +106,20 @@ export function ProductDetailModal({
                 >
                   {product.title}
                 </h2>
-                <span className="shrink-0 font-mono text-[22px] font-semibold tabular-nums text-light-primary-container">
+                <span
+                  className={`shrink-0 font-mono text-[22px] font-semibold tabular-nums ${
+                    isSoldOut
+                      ? 'text-light-on-surface-variant line-through'
+                      : 'text-light-primary-container'
+                  }`}
+                >
                   ${product.price}
                 </span>
               </div>
             </div>
 
             {/* Structured specs */}
-            <dl className="grid grid-cols-2 gap-3 border-y border-light-outline-variant/60 py-3.5">
+            <dl className="grid grid-cols-3 gap-3 border-y border-light-outline-variant/60 py-3.5">
               <div>
                 <dt className="font-body text-[12px] font-medium text-light-on-surface-variant">
                   Size
@@ -120,6 +134,18 @@ export function ProductDetailModal({
                 </dt>
                 <dd className="mt-0.5 font-mono text-[14px] font-semibold text-light-on-surface">
                   {product.condition}
+                </dd>
+              </div>
+              <div>
+                <dt className="font-body text-[12px] font-medium text-light-on-surface-variant">
+                  Availability
+                </dt>
+                <dd
+                  className={`mt-0.5 font-mono text-[14px] font-semibold ${
+                    isSoldOut ? 'text-light-error' : 'text-light-secondary'
+                  }`}
+                >
+                  {isSoldOut ? 'Sold out' : 'Available'}
                 </dd>
               </div>
             </dl>
@@ -162,30 +188,46 @@ export function ProductDetailModal({
           <div className="flex flex-col gap-2.5 pt-2">
             <button
               type="button"
+              disabled={isSoldOut && !inBag}
               onClick={() => onToggleBag(product.id)}
-              className={`inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-3 font-body text-[14px] font-semibold transition-colors duration-120 whitespace-nowrap ${
-                inBag
-                  ? 'bg-light-secondary-container text-light-on-secondary-container hover:bg-light-surface-variant'
-                  : 'bg-light-primary text-light-on-primary hover:bg-light-primary-container'
+              className={`inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 font-body text-[14px] font-semibold transition-colors duration-120 whitespace-nowrap ${
+                isSoldOut && !inBag
+                  ? 'cursor-not-allowed border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant opacity-80'
+                  : inBag
+                    ? 'cursor-pointer bg-light-secondary-container text-light-on-secondary-container hover:bg-light-surface-variant'
+                    : 'cursor-pointer bg-light-primary text-light-on-primary hover:bg-light-primary-container'
               }`}
             >
-              {inBag ? (
-                <Check className="h-4 w-4" strokeWidth={2.4} aria-hidden="true" />
+              {isSoldOut && !inBag ? (
+                <span>Sold out — Unavailable</span>
               ) : (
-                <ShoppingBag className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                <>
+                  {inBag ? (
+                    <Check className="h-4 w-4" strokeWidth={2.4} aria-hidden="true" />
+                  ) : (
+                    <ShoppingBag className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                  )}
+                  <span>{inBag ? 'In bag — Remove' : 'Add to bag'}</span>
+                </>
               )}
-              <span>{inBag ? 'In bag — Remove' : 'Add to bag'}</span>
             </button>
 
-            {product.price > 1 && (
-              <PriceOfferPanel
-                product={product}
-                open={offerOpen}
-                onOpenChange={setOfferOpen}
-                onDialogOpenChange={(isOpen) => {
-                  confirmDialogOpenRef.current = isOpen;
-                }}
-              />
+            {isSoldOut ? (
+              <p className="rounded-lg border border-light-outline-variant/80 bg-light-surface-container-low px-3.5 py-2.5 font-body text-[12px] leading-[18px] text-light-on-surface-variant">
+                This one-of-a-kind thrifting piece has already sold out and is no longer accepting
+                orders or price offers.
+              </p>
+            ) : (
+              product.price > 1 && (
+                <PriceOfferPanel
+                  product={product}
+                  open={offerOpen}
+                  onOpenChange={setOfferOpen}
+                  onDialogOpenChange={(isOpen) => {
+                    confirmDialogOpenRef.current = isOpen;
+                  }}
+                />
+              )
             )}
 
             {inBag && (

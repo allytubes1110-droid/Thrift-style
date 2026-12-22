@@ -44,6 +44,7 @@ export interface Product {
   image: string;
   altText?: string;
   description: string;
+  soldOut?: boolean;
 }
 
 export interface PhotoOption {

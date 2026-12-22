@@ -201,7 +201,17 @@ export default function App() {
   };
 
   const handleToggleBag = (id: string) => {
-    setBag((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
+    const target = products.find((p) => p.id === id);
+    if (!target) return;
+    setBag((prev) => {
+      if (prev.includes(id)) {
+        return prev.filter((item) => item !== id);
+      }
+      if (target.soldOut) {
+        return prev;
+      }
+      return [...prev, id];
+    });
   };
 
   const handleRemoveFromBag = (id: string) => {
@@ -223,6 +233,21 @@ export default function App() {
       next[idx] = product;
       return next;
     });
+    if (product.soldOut) {
+      setBag((prev) => prev.filter((item) => item !== product.id));
+    }
+  };
+
+  const handleToggleSoldOut = (id: string) => {
+    setProducts((prev) =>
+      prev.map((product) =>
+        product.id === id ? { ...product, soldOut: !product.soldOut } : product
+      )
+    );
+    const target = products.find((p) => p.id === id);
+    if (target && !target.soldOut) {
+      setBag((prev) => prev.filter((item) => item !== id));
+    }
   };
 
   const handleRemoveProduct = (id: string) => {
@@ -275,6 +300,7 @@ export default function App() {
             onSellRouteChange={handleSellRouteChange}
             onSaveProduct={handleSaveProduct}
             onRemoveProduct={handleRemoveProduct}
+            onToggleSoldOut={handleToggleSoldOut}
           />
         )}
 
